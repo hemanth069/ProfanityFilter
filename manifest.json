@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Profanity Filter",
+  "version": "1.0",
+  "description": "A Chrome extension to filter obscene texts.",
+  "permissions": ["activeTab", "storage", "downloads"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentscript.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "contentscript.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
